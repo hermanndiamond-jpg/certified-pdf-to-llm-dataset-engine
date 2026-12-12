@@ -1,0 +1,21 @@
+# serializer version: 1
+# name: test_chatml_and_jsonl_snapshot
+  '''
+  === CHATML ===
+  <|im_start|>system
+  You are a deterministic B2B financial and technical document extraction SLM. Extract verified line items and fixed-point totals as strict RFC 8259 JSON.<|im_end|>
+  <|im_start|>user
+  Document ID: AGRO-001
+  Vendor Entity: TAVOL_MACHINERY
+  Detected Layout Columns: 2
+  --- RECONSTRUCTED TEXT ---
+   cabin 70hp 4WD tractor	specification sheet
+  --- VERIFIED TABLE ---
+  - TL704 | 4WD Tractor | qty=1 | unit=6659.00 | total=6659.00
+  Subtotal: 6659.00 | Tax: 0.00 | Total: 6659.00<|im_end|>
+  <|im_start|>assistant
+  {"doc_id":"AGRO-001","vendor_entity_id":"TAVOL_MACHINERY","detected_columns":2,"subtotal":"6659.00","tax_amount":"0.00","grand_total":"6659.00","line_items":[{"sku":"TL704","description":"4WD Tractor","quantity":1,"unit_price":"6659.00","line_total":"6659.00"}]}<|im_end|>
+  === JSONL ===
+  {"doc_id":"AGRO-001","split":"train","vendor_entity_id":"TAVOL_MACHINERY","estimated_tokens":339,"messages":[{"role":"system","content":"You are a deterministic B2B financial and technical document extraction SLM. Extract verified line items and fixed-point totals as strict RFC 8259 JSON."},{"role":"user","content":"Document ID: AGRO-001\nVendor Entity: TAVOL_MACHINERY\nDetected Layout Columns: 2\n--- RECONSTRUCTED TEXT ---\n cabin 70hp 4WD tractor\tspecification sheet\n--- VERIFIED TABLE ---\n- TL704 | 4WD Tractor | qty=1 | unit=6659.00 | total=6659.00\nSubtotal: 6659.00 | Tax: 0.00 | Total: 6659.00"},{"role":"assistant","content":"{\"doc_id\":\"AGRO-001\",\"vendor_entity_id\":\"TAVOL_MACHINERY\",\"detected_columns\":2,\"subtotal\":\"6659.00\",\"tax_amount\":\"0.00\",\"grand_total\":\"6659.00\",\"line_items\":[{\"sku\":\"TL704\",\"description\":\"4WD Tractor\",\"quantity\":1,\"unit_price\":\"6659.00\",\"line_total\":\"6659.00\"}]}"}]}
+  '''
+# ---

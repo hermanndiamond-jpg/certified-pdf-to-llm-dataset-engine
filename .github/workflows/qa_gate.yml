@@ -1,0 +1,43 @@
+name: Institutional 9-Barrier QA & 10/10 Mutation Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  clean-room-certification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install locked QA & runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+
+      - name: Execute 9-Barrier Institutional Gate (5/5 Modules)
+        run: |
+          python audit_institutionnel_v3.py --target pdf_layout_solver.py --ci --max-any 0
+          python audit_institutionnel_v3.py --target entity_leakage_guard.py --ci --max-any 0
+          python audit_institutionnel_v3.py --target slm_sanitizer.py --ci --max-any 0
+          python audit_institutionnel_v3.py --target deliverable_io.py --ci --max-any 0
+          python audit_institutionnel_v3.py --target audit_institutionnel_v3.py --ci --max-any 0
+
+      - name: Verify 5/5 SHA-256 Seals, 10/10 Mutation Gate & Build Executive Deliverables
+        run: python -m scripts.ci_proof_runner
+
+      - name: Upload Cryptographic Certificates, Excel Workbook & Qwen3 SFT Splits
+        uses: actions/upload-artifact@v6
+        with:
+          name: certified-pdf-to-slm-deliverables-and-sha256-seals
+          path: |
+            qa_certificates/*.json
+            artifacts/*

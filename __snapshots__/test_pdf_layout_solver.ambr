@@ -1,0 +1,11 @@
+# serializer version: 1
+# name: test_agritech_two_column_invoice_snapshot
+  '''
+  cols=2 | sub=8081.00 | tax=404.05 | total=8485.05
+  PROFORMA INVOICE TLK0731 - AGRITECH FLEET
+  Buyer: SCOOPS Haho
+  Spec: 70hp 4WD Cabin Tractor
+  Port of Loading: Qingdao
+  Port of Discharge: Lome
+  '''
+# ---

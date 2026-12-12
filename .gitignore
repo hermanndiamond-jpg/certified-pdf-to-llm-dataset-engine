@@ -1,0 +1,11 @@
+__pycache__/
+.hypothesis/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+deliverables/
+artifacts/
+*.pyc
+github_verified_artifacts/
+.coverage

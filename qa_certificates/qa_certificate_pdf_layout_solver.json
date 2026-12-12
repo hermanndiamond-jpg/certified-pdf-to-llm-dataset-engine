@@ -1,0 +1,98 @@
+{
+  "schema_version": "3.3",
+  "generated_utc": "2026-12-12T15:17:47.766144+00:00",
+  "target_file": "pdf_layout_solver.py",
+  "sha256": "ef1f762d4ceff99d6472f2c406f8625261e7659f6d7eed8a50df59fdd07e540f",
+  "env_lock_sha256": "f41331d70d521d6a2edb91b54b0dac10a5c7fb362b352a1fd838bc2dc2118f97",
+  "runtime_dependencies": {
+    "python": "3.14.4",
+    "brotli": "1.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "imported_roots": [
+    "dataclasses",
+    "decimal",
+    "enum",
+    "math",
+    "typing"
+  ],
+  "python_version": "3.14.4",
+  "gates_count": 9,
+  "release_gate_verdict": "APPROVED",
+  "steps": [
+    {
+      "tool_id": "1",
+      "tool_name": "AST JSS & Cross-Library Seam Guard (Anti-Reward-Hacking & Frontières I/O)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.0,
+      "notes": [
+        "0 anomalie AST / Coutures Inter-Bibliothèques / Asyncio / Unsloth"
+      ]
+    },
+    {
+      "tool_id": "2",
+      "tool_name": "Ruff (Qualité Syntaxique & Standards Python 3.14)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.01,
+      "notes": []
+    },
+    {
+      "tool_id": "3",
+      "tool_name": "Mypy Zéro-Fuite (--strict + --disallow-any-expr sur noyau pur)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.3,
+      "notes": []
+    },
+    {
+      "tool_id": "4",
+      "tool_name": "Radon CC (Complexité Cyclomatique Strictement A/B <= 10)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.08,
+      "notes": []
+    },
+    {
+      "tool_id": "5",
+      "tool_name": "Vulture (Détecteur de Code Mort & Résidus LLM)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.03,
+      "notes": []
+    },
+    {
+      "tool_id": "6",
+      "tool_name": "Bandit (Audit Cybersécurité OWASP Interne)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.12,
+      "notes": []
+    },
+    {
+      "tool_id": "7",
+      "tool_name": "Pylint 10/10 (Architecture & Maintenabilité Stricte)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.71,
+      "notes": []
+    },
+    {
+      "tool_id": "8",
+      "tool_name": "Pip-Audit --local (Cybersécurité Supply-Chain Venv)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 1.84,
+      "notes": []
+    },
+    {
+      "tool_id": "9",
+      "tool_name": "Pytest, Hypothesis & Syrupy (Preuve Sémantique & Golden Snapshots)",
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.44,
+      "notes": []
+    }
+  ]
+}
