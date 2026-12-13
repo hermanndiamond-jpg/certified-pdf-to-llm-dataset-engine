@@ -89,37 +89,33 @@ def test_european_invoice_crossfoot_and_ambiguity_quarantine() -> None:
     """Verify exact Decimal cross-footing on EU invoices and DLQ routing on ambiguity."""
     boxes = (
         PdfTextBox(40.0, 40.0, 250.0, 55.0, "Fattura Fornitore Varese"),
-        PdfTextBox(320.0, 40.0, 540.0, 55.0, "Consegna Franco Fabrica"),
+        PdfTextBox(320.0, 40.0, 540.0, 55.0, "Consegna Franco Fabbrica"),
     )
     eu_doc = RawPdfDocument(
         doc_id="INV-EU-001",
-        vendor_name="AGRO_MECCANICA_SRL",
-        page_width=600.0,
-        page_height=840.0,
+        vendor_entity_id="AGRO_MECCANICA_SRL",
+        page_size=(600.0, 840.0),
         boxes=boxes,
         table_rows=(
             RawTableRow("PUMP-EU", "Pompa Solare", 2, "1.260,50 €", "2\u202f521,00 €"),
         ),
-        stated_subtotal="2.521,00 €",
-        stated_tax="554,62 €",
-        stated_grand_total="3.075,62 €",
+        totals_raw=("2.521,00 €", "554,62 €", "3.075,62 €"),
     )
     verdict = qualify_pdf_document(eu_doc)
     assert isinstance(verdict, QualifiedDocument)
+    assert verdict.subtotal == Decimal("2521.00")
+    assert verdict.tax_amount == Decimal("554.62")
     assert verdict.grand_total == Decimal("3075.62")
 
     ambiguous_doc = RawPdfDocument(
         doc_id="INV-AMB-002",
-        vendor_name="AGRO_MECCANICA_SRL",
-        page_width=600.0,
-        page_height=840.0,
+        vendor_entity_id="AGRO_MECCANICA_SRL",
+        page_size=(600.0, 840.0),
         boxes=boxes,
         table_rows=(
             RawTableRow("SKU-AMB", "Ambiguous Unit Price", 1, "1.250 €", "1.250 €"),
         ),
-        stated_subtotal="1.250 €",
-        stated_tax="0,00 €",
-        stated_grand_total="1.250 €",
+        totals_raw=("1.250 €", "0,00 €", "1.250 €"),
     )
     amb_verdict = qualify_pdf_document(ambiguous_doc)
     assert isinstance(amb_verdict, QuarantinedDocument)

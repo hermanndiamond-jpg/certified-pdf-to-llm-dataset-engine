@@ -1,6 +1,6 @@
 {
   "schema_version": "3.3",
-  "generated_utc": "2026-12-13T11:15:07.233330+00:00",
+  "generated_utc": "2026-12-13T11:19:23.839254+00:00",
   "target_file": "pdf_layout_solver.py",
   "sha256": "a95d02744cc109d8952fc0ff8f675bae1f617fe69c0cafcf0113f498dec05e99",
   "env_lock_sha256": "f41331d70d521d6a2edb91b54b0dac10a5c7fb362b352a1fd838bc2dc2118f97",
@@ -18,7 +18,7 @@
   ],
   "python_version": "3.14.4",
   "gates_count": 9,
-  "release_gate_verdict": "BLOCKED",
+  "release_gate_verdict": "APPROVED",
   "steps": [
     {
       "tool_id": "1",
@@ -67,7 +67,7 @@
       "tool_name": "Bandit (Audit Cybersécurité OWASP Interne)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.13,
+      "elapsed_s": 0.12,
       "notes": []
     },
     {
@@ -75,7 +75,7 @@
       "tool_name": "Pylint 10/10 (Architecture & Maintenabilité Stricte)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.78,
+      "elapsed_s": 0.73,
       "notes": []
     },
     {
@@ -83,15 +83,15 @@
       "tool_name": "Pip-Audit --local (Cybersécurité Supply-Chain Venv)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 5.44,
+      "elapsed_s": 0.5,
       "notes": []
     },
     {
       "tool_id": "9",
       "tool_name": "Pytest, Hypothesis & Syrupy (Preuve Sémantique & Golden Snapshots)",
-      "status": "FAIL",
-      "return_code": 1,
-      "elapsed_s": 0.49,
+      "status": "PASS",
+      "return_code": 0,
+      "elapsed_s": 0.42,
       "notes": []
     }
   ]
