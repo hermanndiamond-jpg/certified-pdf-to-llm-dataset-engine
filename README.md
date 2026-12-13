@@ -1,10 +1,10 @@
 # Certified Multi-Column PDF-to-Excel & Zero-Leakage SLM Dataset Engine
 
-[![9-Barrier Institutional QA & 10/10 Mutation Gate](https://github.com/hermanndiamond-jpg/certified-pdf-to-llm-dataset-engine/actions/workflows/qa_gate.yml/badge.svg)](https://github.com/hermanndiamond-jpg/certified-pdf-to-llm-dataset-engine/actions/workflows/qa_gate.yml)
+[![9-Barrier Institutional QA & 11/11 Mutation Gate](https://github.com/hermanndiamond-jpg/certified-pdf-to-llm-dataset-engine/actions/workflows/qa_gate.yml/badge.svg)](https://github.com/hermanndiamond-jpg/certified-pdf-to-llm-dataset-engine/actions/workflows/qa_gate.yml)
 ![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Mypy Strict 0 Any](https://img.shields.io/badge/Mypy_Strict-0_Any-2EA44F)
 ![Pylint 10.00/10](https://img.shields.io/badge/Pylint-10.00%2F10-2EA44F)
-![Mutation Score 100%](https://img.shields.io/badge/Mutation_Gate-10%2F10_(100%25)-2EA44F)
+![Mutation Score 100%](https://img.shields.io/badge/Mutation_Gate-11%2F11_(100%25)-2EA44F)
 ![Entity Leakage 0.00%](https://img.shields.io/badge/Train%2FEval_Leakage-0.00%25-1B365D)
 
 Production-grade Python 3.14 document engineering and **Sovereign Data-to-SLM (Qwen2.5 / Qwen3 QLoRA)** curation pipeline. Built for B2B operations and AI teams requiring **deterministic 2-column PDF reconstruction**, **fixed-point `Decimal` invoice cross-footing**, **0.00% train/eval entity leakage**, and **CWE-1236 formula-safe executive Excel deliverables**.
@@ -36,7 +36,7 @@ Naive PDF-to-JSON scripts silently corrupt B2B databases and poison fine-tuned m
 
 ---
 
-## 9 Blocking Institutional QA Gates + 10/10 Mutation Proof
+## 9 Blocking Institutional QA Gates + 11/11 Mutation Proof
 
 Every push to `main` runs in a clean-room Ubuntu Python 3.14 container and must pass all **9 blocking barriers** (`audit_institutionnel_v3.py`) plus a **100% semantic mutation gate** (`scripts/ci_proof_runner.py`):
 
@@ -48,7 +48,7 @@ Every push to `main` runs in a clean-room Ubuntu Python 3.14 container and must 
 6. **Bandit OWASP SAST:** Zero high/medium/low security findings.
 7. **Pylint Architecture Gate:** Exact **`10.00/10`** score across all modules.
 8. **Pip-Audit Supply-Chain Gate:** Zero known CVEs in locked dependencies.
-9. **Pytest + Hypothesis + Syrupy:** 1,500+ adversarial property-based examples + golden snapshots + **10/10 killed semantic mutants**.
+9. **Pytest + Hypothesis + Syrupy:** 1,500+ adversarial property-based examples + golden snapshots + **11/11 killed semantic mutants**.
 
 ---
 

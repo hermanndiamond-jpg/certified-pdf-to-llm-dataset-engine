@@ -1,4 +1,4 @@
-name: Institutional 9-Barrier QA & 10/10 Mutation Gate
+name: Institutional 9-Barrier QA & 11/11 Mutation Gate
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           python audit_institutionnel_v3.py --target deliverable_io.py --ci --max-any 0
           python audit_institutionnel_v3.py --target audit_institutionnel_v3.py --ci --max-any 0
 
-      - name: Verify 5/5 SHA-256 Seals, 10/10 Mutation Gate & Build Executive Deliverables
+      - name: Verify 5/5 SHA-256 Seals, 11/11 Mutation Gate & Build Executive Deliverables
         run: python -m scripts.ci_proof_runner
 
       - name: Upload Cryptographic Certificates, Excel Workbook & Qwen3 SFT Splits

@@ -48,12 +48,82 @@ def _build_rows_from_cents(
 
 
 def test_parse_strict_money_contracts() -> None:
-    """Verify fixed-point currency parsing and rejection of sub-cent or bad inputs."""
+    """Verify US/EU/ISO fixed-point parsing and rejection of ambiguous or bad inputs."""
     assert parse_strict_money("€ 6,659.00") == Decimal("6659.00")
     assert parse_strict_money("$1,260.50") == Decimal("1260.50")
+    assert parse_strict_money("1.260,50 €") == Decimal("1260.50")
+    assert parse_strict_money("€1260,50") == Decimal("1260.50")
+    assert parse_strict_money("1.234.567,89 €") == Decimal("1234567.89")
+    assert parse_strict_money("1.234.567 €") == Decimal("1234567.00")
+    assert parse_strict_money("1 260,50 €") == Decimal("1260.50")
+    assert parse_strict_money("1\u00a0260,50 €") == Decimal("1260.50")
+    assert parse_strict_money("1\u202f260,50 €") == Decimal("1260.50")
+    assert parse_strict_money("1 250 €") == Decimal("1250.00")
+    assert parse_strict_money("48,5 €") == Decimal("48.50")
     assert parse_strict_money("£0.00") == Decimal("0.00")
-    for invalid in ("   ", "€", "abc", "-0.01", "NaN", "Infinity", "10.129"):
+    assert parse_strict_money("0,00 €") == Decimal("0.00")
+    invalid_cases = (
+        "   ",
+        "€",
+        "abc",
+        "-0.01",
+        "NaN",
+        "Infinity",
+        "10.129",
+        "1.250",
+        "1,250",
+        "1.250 €",
+        "$1,250",
+        "12,34.56",
+        "12.34,56",
+        "0,500.00",
+        "012.50",
+        "12€34",
+        "1 234.567,89",
+    )
+    for invalid in invalid_cases:
         _assert_bad_money(invalid)
+
+
+def test_european_invoice_crossfoot_and_ambiguity_quarantine() -> None:
+    """Verify exact Decimal cross-footing on EU invoices and DLQ routing on ambiguity."""
+    boxes = (
+        PdfTextBox(40.0, 40.0, 250.0, 55.0, "Fattura Fornitore Varese"),
+        PdfTextBox(320.0, 40.0, 540.0, 55.0, "Consegna Franco Fabrica"),
+    )
+    eu_doc = RawPdfDocument(
+        doc_id="INV-EU-001",
+        vendor_name="AGRO_MECCANICA_SRL",
+        page_width=600.0,
+        page_height=840.0,
+        boxes=boxes,
+        table_rows=(
+            RawTableRow("PUMP-EU", "Pompa Solare", 2, "1.260,50 €", "2\u202f521,00 €"),
+        ),
+        stated_subtotal="2.521,00 €",
+        stated_tax="554,62 €",
+        stated_grand_total="3.075,62 €",
+    )
+    verdict = qualify_pdf_document(eu_doc)
+    assert isinstance(verdict, QualifiedDocument)
+    assert verdict.grand_total == Decimal("3075.62")
+
+    ambiguous_doc = RawPdfDocument(
+        doc_id="INV-AMB-002",
+        vendor_name="AGRO_MECCANICA_SRL",
+        page_width=600.0,
+        page_height=840.0,
+        boxes=boxes,
+        table_rows=(
+            RawTableRow("SKU-AMB", "Ambiguous Unit Price", 1, "1.250 €", "1.250 €"),
+        ),
+        stated_subtotal="1.250 €",
+        stated_tax="0,00 €",
+        stated_grand_total="1.250 €",
+    )
+    amb_verdict = qualify_pdf_document(ambiguous_doc)
+    assert isinstance(amb_verdict, QuarantinedDocument)
+    assert amb_verdict.reason == QuarantineReason.DECIMAL_PARSE_FAILURE
 
 
 def test_validate_box_geometry_bounds() -> None:

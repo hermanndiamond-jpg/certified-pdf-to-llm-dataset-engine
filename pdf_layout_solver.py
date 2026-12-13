@@ -12,6 +12,7 @@ from typing import Final
 
 CENT_QUANTUM: Final[Decimal] = Decimal("0.01")
 ZERO_MONEY: Final[Decimal] = Decimal("0.00")
+CURRENCY_SYMBOLS: Final[frozenset[str]] = frozenset(("€", "$", "£"))
 MIN_GUTTER_PT: Final[float] = 18.0
 LINE_MERGE_TOLERANCE_PT: Final[float] = 3.0
 MAX_COLUMN_WIDTH_RATIO: Final[float] = 0.55
@@ -138,20 +139,93 @@ def _interval_start_key(interval: tuple[float, float]) -> tuple[float, float]:
     return (interval[0], interval[1])
 
 
-def parse_strict_money(raw_value: str) -> Decimal:
-    """Parse a currency string into a non-negative two-decimal fixed-point Decimal."""
-    cleaned = (
-        raw_value.strip()
-        .replace("€", "")
-        .replace("$", "")
-        .replace("£", "")
-        .replace(",", "")
-        .replace(" ", "")
-    )
-    if not cleaned:
+def _is_ascii_digits(segment: str) -> bool:
+    """Return True when segment is a non-empty ASCII decimal digit string."""
+    return segment.isascii() and segment.isdigit()
+
+
+def _is_valid_plain_int(int_part: str) -> bool:
+    """Return True when int_part is '0' or a non-zero-prefixed ASCII integer."""
+    return _is_ascii_digits(int_part) and (int_part == "0" or int_part[0] != "0")
+
+
+def _is_valid_cents(frac_part: str) -> bool:
+    """Return True when fractional part has 1 or 2 ASCII decimal digits."""
+    return _is_ascii_digits(frac_part) and len(frac_part) <= 2
+
+
+def _is_valid_thousands_grouped(int_part: str, sep: str) -> bool:
+    """Return True when int_part follows strict 1..3 + (3)+ ASCII digit grouping."""
+    groups = int_part.split(sep)
+    head = groups[0]
+    valid_head = _is_ascii_digits(head) and head[0] != "0" and len(head) <= 3
+    if len(groups) < 2 or not valid_head:
+        return False
+    return all(_is_ascii_digits(grp) and len(grp) == 3 for grp in groups[1:])
+
+
+def _strip_currency_envelope(raw_value: str) -> str:
+    """Normalize Unicode spaces and strip one leading or trailing currency symbol."""
+    token = raw_value.replace("\u00a0", " ").replace("\u202f", " ").strip()
+    if not token:
         raise ValueError("Empty monetary string.")
+    if token[0] in CURRENCY_SYMBOLS:
+        token = token[1:].strip()
+    elif token[-1] in CURRENCY_SYMBOLS:
+        token = token[:-1].strip()
+    if not token:
+        raise ValueError("Empty monetary string.")
+    return token
+
+
+def _parse_dual_separator_money(token: str, raw_value: str) -> str:
+    """Normalize a token containing both '.' and ',' into canonical Decimal text."""
+    if " " in token:
+        raise ValueError(f"Mixed separators in monetary value: {raw_value!r}")
+    dec_sep, grp_sep = (".", ",") if token.rfind(".") > token.rfind(",") else (",", ".")
+    if token.count(dec_sep) != 1:
+        raise ValueError(f"Repeated decimal separator in monetary value: {raw_value!r}")
+    int_part, frac_part = token.split(dec_sep)
+    if not _is_valid_thousands_grouped(int_part, grp_sep) or not _is_valid_cents(
+        frac_part
+    ):
+        raise ValueError(f"Malformed grouped monetary value: {raw_value!r}")
+    return f"{int_part.replace(grp_sep, '')}.{frac_part}"
+
+
+def _parse_single_punct_money(token: str, sep: str, raw_value: str) -> str:
+    """Normalize a token containing either '.' or ',' (never both)."""
+    if token.count(sep) >= 2:
+        if " " not in token and _is_valid_thousands_grouped(token, sep):
+            return f"{token.replace(sep, '')}.00"
+        raise ValueError(f"Malformed multi-group monetary value: {raw_value!r}")
+    int_part, frac_part = token.split(sep)
+    valid_int = _is_valid_plain_int(int_part) or _is_valid_thousands_grouped(
+        int_part, " "
+    )
+    if not valid_int or not _is_valid_cents(frac_part):
+        raise ValueError(f"Ambiguous or malformed monetary value: {raw_value!r}")
+    return f"{int_part.replace(' ', '')}.{frac_part}"
+
+
+def _normalize_money_token(raw_value: str) -> str:
+    """Convert unambiguous US, EU, or ISO currency strings into canonical text."""
+    token = _strip_currency_envelope(raw_value)
+    if "." in token and "," in token:
+        return _parse_dual_separator_money(token, raw_value)
+    if "." in token or "," in token:
+        sep = "," if "," in token else "."
+        return _parse_single_punct_money(token, sep, raw_value)
+    if _is_valid_plain_int(token) or _is_valid_thousands_grouped(token, " "):
+        return f"{token.replace(' ', '')}.00"
+    raise ValueError(f"Malformed monetary value: {raw_value!r}")
+
+
+def parse_strict_money(raw_value: str) -> Decimal:
+    """Parse US, EU, or ISO currency strings into a non-negative two-decimal Decimal."""
+    canonical = _normalize_money_token(raw_value)
     try:
-        parsed = Decimal(cleaned)
+        parsed = Decimal(canonical)
     except InvalidOperation as exc:
         raise ValueError(f"Malformed monetary value: {raw_value!r}") from exc
     if not parsed.is_finite() or parsed < ZERO_MONEY:

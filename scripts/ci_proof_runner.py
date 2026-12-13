@@ -1,4 +1,4 @@
-"""Clean-room CI proof: 5/5 SHA-256 seal, 10/10 mutation gate, and demo deliverables."""
+"""Clean-room CI proof: 5/5 SHA-256 seal, 11/11 mutation gate, and demo deliverables."""
 
 from __future__ import annotations
 
@@ -53,6 +53,13 @@ MUTANTS: Final[tuple[tuple[str, str, str, str, str], ...]] = (
         "pdf_layout_solver.py",
         "if subtotal + tax_amount != grand_total:",
         'if subtotal + tax_amount == Decimal("-1.00"):',
+        "test_pdf_layout_solver.py",
+    ),
+    (
+        "European decimal comma 100x inflation regression",
+        "pdf_layout_solver.py",
+        "token = _strip_currency_envelope(raw_value)",
+        'token = _strip_currency_envelope(raw_value).replace(",", "")',
         "test_pdf_layout_solver.py",
     ),
     (
@@ -111,7 +118,7 @@ def verify_cryptographic_seal() -> None:
 
 
 def run_mutation_gate() -> None:
-    """Enforce 100% kill rate across all 10 semantic & security mutants."""
+    """Enforce 100% kill rate across all 11 semantic & security mutants."""
     arena = Path("/tmp/ci_mutation_arena_pdf_slm")
     if arena.exists():
         shutil.rmtree(arena)

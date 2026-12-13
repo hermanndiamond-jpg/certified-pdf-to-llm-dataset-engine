@@ -1,8 +1,8 @@
 {
   "schema_version": "3.3",
-  "generated_utc": "2026-12-12T15:17:47.766144+00:00",
+  "generated_utc": "2026-12-13T11:15:07.233330+00:00",
   "target_file": "pdf_layout_solver.py",
-  "sha256": "ef1f762d4ceff99d6472f2c406f8625261e7659f6d7eed8a50df59fdd07e540f",
+  "sha256": "a95d02744cc109d8952fc0ff8f675bae1f617fe69c0cafcf0113f498dec05e99",
   "env_lock_sha256": "f41331d70d521d6a2edb91b54b0dac10a5c7fb362b352a1fd838bc2dc2118f97",
   "runtime_dependencies": {
     "python": "3.14.4",
@@ -18,7 +18,7 @@
   ],
   "python_version": "3.14.4",
   "gates_count": 9,
-  "release_gate_verdict": "APPROVED",
+  "release_gate_verdict": "BLOCKED",
   "steps": [
     {
       "tool_id": "1",
@@ -51,7 +51,7 @@
       "tool_name": "Radon CC (Complexité Cyclomatique Strictement A/B <= 10)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.08,
+      "elapsed_s": 0.09,
       "notes": []
     },
     {
@@ -59,7 +59,7 @@
       "tool_name": "Vulture (Détecteur de Code Mort & Résidus LLM)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.03,
+      "elapsed_s": 0.04,
       "notes": []
     },
     {
@@ -67,7 +67,7 @@
       "tool_name": "Bandit (Audit Cybersécurité OWASP Interne)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.12,
+      "elapsed_s": 0.13,
       "notes": []
     },
     {
@@ -75,7 +75,7 @@
       "tool_name": "Pylint 10/10 (Architecture & Maintenabilité Stricte)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 0.71,
+      "elapsed_s": 0.78,
       "notes": []
     },
     {
@@ -83,15 +83,15 @@
       "tool_name": "Pip-Audit --local (Cybersécurité Supply-Chain Venv)",
       "status": "PASS",
       "return_code": 0,
-      "elapsed_s": 1.84,
+      "elapsed_s": 5.44,
       "notes": []
     },
     {
       "tool_id": "9",
       "tool_name": "Pytest, Hypothesis & Syrupy (Preuve Sémantique & Golden Snapshots)",
-      "status": "PASS",
-      "return_code": 0,
-      "elapsed_s": 0.44,
+      "status": "FAIL",
+      "return_code": 1,
+      "elapsed_s": 0.49,
       "notes": []
     }
   ]
